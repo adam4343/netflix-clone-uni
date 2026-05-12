@@ -1,0 +1,26 @@
+{
+  "name": "netflix-clone-uni",
+  "private": true,
+  "packageManager": "bun@1.3.12",
+  "workspaces": [
+    "web",
+    "server"
+  ],
+  "scripts": {
+    "dev": "bunx concurrently \"bun run dev:web\" \"bun run dev:server\"",
+    "dev:web": "bun run --cwd web dev",
+    "dev:server": "bun run --cwd server dev",
+    "build": "bun run build:web && bun run build:server",
+    "build:web": "bun run --cwd web build",
+    "build:server": "bun run --cwd server build",
+    "check": "bun run check:web && bun run check:server",
+    "check:web": "bun run --cwd web check",
+    "check:server": "bun run --cwd server check",
+    "typecheck": "bun run typecheck:web && bun run typecheck:server",
+    "typecheck:web": "bun run --cwd web typecheck",
+    "typecheck:server": "bun run --cwd server typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
