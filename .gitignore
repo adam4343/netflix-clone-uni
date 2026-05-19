@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+/web/node_modules
+/server/node_modules
 /.pnp
 .pnp.js
 
@@ -12,6 +14,8 @@
 /prisma/db.sqlite
 /prisma/db.sqlite-journal
 db.sqlite
+server.db
+*.db
 
 # next.js
 /.next/
@@ -40,6 +44,8 @@ yarn-error.log*
 .env*.local
 /web/.env
 /web/.env*.local
+/server/.env
+/server/.env*.local
 
 # vercel
 .vercel

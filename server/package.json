@@ -13,6 +13,7 @@
     "db:studio": "drizzle-kit studio",
     "check": "biome check src",
     "check:write": "biome check --write src",
+    "test": "bun test tests",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "cors": "^2.8.5",
     "drizzle-orm": "^0.41.0",
     "express": "^5.1.0",
+    "resend": "^6.12.3",
     "zod": "^3.24.2"
   },
   "devDependencies": {

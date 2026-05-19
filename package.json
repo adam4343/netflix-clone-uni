@@ -16,6 +16,8 @@
     "check": "bun run check:web && bun run check:server",
     "check:web": "bun run --cwd web check",
     "check:server": "bun run --cwd server check",
+    "test": "bun run --cwd server test && bun test tests/web",
+    "db:studio": "bun run --cwd server db:studio",
     "typecheck": "bun run typecheck:web && bun run typecheck:server",
     "typecheck:web": "bun run --cwd web typecheck",
     "typecheck:server": "bun run --cwd server typecheck"

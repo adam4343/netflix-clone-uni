@@ -1,5 +1,5 @@
 import { relations, sql } from "drizzle-orm";
-import { index, sqliteTable } from "drizzle-orm/sqlite-core";
+import { index, sqliteTable, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 export const posts = sqliteTable(
 	"post",
@@ -41,6 +41,7 @@ export const user = sqliteTable("user", (d) => ({
 
 export const userRelations = relations(user, ({ many }) => ({
 	account: many(account),
+	favorites: many(favorite),
 	session: many(session),
 }));
 
@@ -126,3 +127,40 @@ export const verification = sqliteTable(
 	}),
 	(t) => [index("verification_identifier_idx").on(t.identifier)],
 );
+
+export const favorite = sqliteTable(
+	"favorite",
+	(d) => ({
+		id: d
+			.text({ length: 255 })
+			.notNull()
+			.primaryKey()
+			.$defaultFn(() => crypto.randomUUID()),
+		userId: d
+			.text({ length: 255 })
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		tmdbId: d.integer({ mode: "number" }).notNull(),
+		mediaType: d.text({ enum: ["movie", "tv"] }).notNull(),
+		title: d.text({ length: 255 }).notNull(),
+		posterPath: d.text(),
+		backdropPath: d.text(),
+		overview: d.text(),
+		createdAt: d
+			.integer({ mode: "timestamp" })
+			.default(sql`(unixepoch())`)
+			.notNull(),
+	}),
+	(t) => [
+		index("favorite_user_id_idx").on(t.userId),
+		uniqueIndex("favorite_user_media_unique").on(
+			t.userId,
+			t.tmdbId,
+			t.mediaType,
+		),
+	],
+);
+
+export const favoriteRelations = relations(favorite, ({ one }) => ({
+	user: one(user, { fields: [favorite.userId], references: [user.id] }),
+}));
